@@ -1,0 +1,6 @@
+work dir: /tmp/1904-evidence-dahf0yb8
+AC1 report: 5 pages, keys: 5 bin: 5 text: [True, True, True, True, True]
+AC2 deskew applied: -3.00 deg, residual skew: 0.0000 deg
+AC3 rotated_deg: [90.0] deskew: [0.0]
+DB counts: {'ev-docx': 5, 'ev-skew': 1, 'ev-rot': 1}
+elapsed AC1: 5.76s

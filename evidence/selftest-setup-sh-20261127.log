@@ -1,0 +1,31 @@
+=== pytest ===
+..............                                                           [100%]
+14 passed in 28.77s
+=== MANIFEST ===
+.github/workflows/ci.yml: OK
+ACCEPTANCE-EVIDENCE.md: OK
+Dockerfile: OK
+README.md: OK
+evidence/evidence-run-20261127.log: OK
+evidence/mutation-check-20261127.log: OK
+evidence/pytest-20261127.log: OK
+fixtures/contract-5page.docx: OK
+fixtures/rotated-90.png: OK
+fixtures/skewed-3deg.png: OK
+requirements.txt: OK
+scripts/generate_fixtures.py: OK
+scripts/mutation_check.py: OK
+scripts/verify_manifest.py: OK
+setup.sh: OK
+src/doc_preprocess/__init__.py: OK
+src/doc_preprocess/convert.py: OK
+src/doc_preprocess/imaging.py: OK
+src/doc_preprocess/preprocess.py: OK
+src/doc_preprocess/store.py: OK
+tests/conftest.py: OK
+tests/test_ac1_docx.py: OK
+tests/test_ac2_skew.py: OK
+tests/test_ac3_rotation.py: OK
+tests/test_ac4_idempotent.py: OK
+tests/test_units.py: OK
+SELFTEST: PASS

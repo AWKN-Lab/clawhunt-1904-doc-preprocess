@@ -1,0 +1,36 @@
+A 相：原样 pytest
+..............                                                           [100%]
+14 passed in 29.18s
+
+A 相通过
+B 相：阈值 0.5 -> 10.0，只跑 AC2
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_skewed_3deg_residual_under_half_degree __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-21/test_skewed_3deg_residual_unde0')
+
+    def test_skewed_3deg_residual_under_half_degree(tmp_path):
+        gray = imaging.load_gray(str(FIXTURES / "skewed-3deg.png"))
+        assert abs(imaging.estimate_skew_deg(gray)) > 2.0  # 输入确实偏了约 3 度
+        report = pp.preprocess(
+            "contract-ac2", FIXTURES / "skewed-3deg.png",
+            tmp_path / "work", tmp_path / "pages.db",
+        )
+        assert report["pages"] == 1
+        assert report["rotated_deg"] == [0]
+>       assert report["deskew_applied_deg"][0] != 0.0  # 确实执行了旋转
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 0.0 != 0.0
+
+tests/test_ac2_skew.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac2_skew.py::test_skewed_3deg_residual_under_half_degree - ...
+1 failed, 1 passed in 2.71s
+
+B 相变红（符合预期）
+C 相：恢复后全量 pytest
+..............                                                           [100%]
+14 passed in 28.92s
+
+MUTATION CHECK: PASS
